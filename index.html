@@ -98,7 +98,9 @@ main.show{opacity:1;transform:none}
 section{padding:56px 0 8px}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.25,1)}
 .reveal.in{opacity:1;transform:none}
-.hero{min-height:92dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:40px}
+.hero{min-height:92dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:28px}
+.hero-photo{width:min(880px,100%);margin:0 auto 30px;padding:10px;background:rgba(255,255,255,.84);border:1px solid var(--stroke);border-radius:30px;box-shadow:var(--shadow);transform:rotate(-1deg)}
+.hero-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 38%;border-radius:22px;background:#fbcfe8}
 .eyebrow{font-family:"Dancing Script",cursive;font-size:clamp(1.5rem,5vw,2.1rem);color:var(--lav)}
 h1{
   font-family:"Bela Bereka","Nokia Pure Headline",serif;font-weight:400;line-height:1.35;
@@ -159,10 +161,8 @@ h2 .script{font-family:"Dancing Script",cursive;font-weight:700;color:var(--pink
 .polaroid figcaption{text-align:center;padding-top:12px;font-weight:500;color:var(--ink);font-size:1rem}
 /* flip cards */
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:0 auto}
-@media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr);max-width:880px}}
+@media(min-width:820px){.cards{grid-template-columns:repeat(2,1fr);max-width:760px}}
 .flip{perspective:1100px;aspect-ratio:4/4.6;cursor:pointer;background:none;border:none;font-family:inherit}
-.flip:last-child{grid-column:1/-1;aspect-ratio:auto;height:190px;max-width:360px;width:100%;margin:0 auto}
-@media(min-width:820px){.flip:last-child{grid-column:auto;aspect-ratio:4/4.6;height:auto;max-width:none}}
 .flip-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;
   transition:transform .85s cubic-bezier(.3,.7,.3,1.15)}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
@@ -174,7 +174,6 @@ h2 .script{font-family:"Dancing Script",cursive;font-weight:700;color:var(--pink
 .flip:nth-child(2) .front{background:linear-gradient(150deg,#f472b6,#c084fc)}
 .flip:nth-child(3) .front{background:linear-gradient(150deg,#c084fc,#a78bfa)}
 .flip:nth-child(4) .front{background:linear-gradient(150deg,#f9a8d4,#fb7185)}
-.flip:nth-child(5) .front{background:linear-gradient(150deg,#a78bfa,#f472b6)}
 .face.front::after{content:"✨";position:absolute;top:14px;inset-inline-end:16px;opacity:.85}
 .face .num{font-family:"Dancing Script",cursive;font-size:2.6rem;line-height:1}
 .face .tap{font-weight:300;font-size:.95rem;opacity:.95}
@@ -243,6 +242,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:26px 0 6p
 
 <main id="main">
   <section class="hero">
+    <figure class="hero-photo"><img src="eyob-anene.svg" alt="Eyob and Anene together" fetchpriority="high" decoding="async"></figure>
     <div class="eyebrow">for my sister, my best friend</div>
     <h1>ለምወድሽ እህቴ<br>አነኔ 💖</h1>
     <p class="hero-sub">ይህ ገፅ ለአንቺ ነው — ለሳቂታዋ ፣ ለእብዷ፣<br>በሕይወቴ ውስጥ ትልቅ ቦታ ላላት ውድ ሴት።</p>
@@ -252,7 +252,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:26px 0 6p
 
   <section class="reveal" id="letterSection">
     <div class="divider"><span>💗</span></div>
-    <h2>ከልቤ <span class="script">to you</span></h2>
+    <h2>ከልቤ ላንቺ</h2>
     <p class="section-sub">ትንሽ መልእክት አለኝ ለአንቺ…</p>
     <div class="letter">
       <p><span id="typed"></span><span class="caret" id="caret"></span></p>
@@ -262,7 +262,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:26px 0 6p
 
   <section class="reveal">
     <div class="divider"><span>🌸</span></div>
-    <h2>ውብ <span class="script">moments</span> 💕</h2>
+    <h2>ውብ ጊዜያት 💕</h2>
     <p class="section-sub">እነዚህ ፎቶዎችሽ በጣም ያምራሉ — ንኪያቸው ✨</p>
     <div class="gallery">
       <figure class="polaroid"><img loading="lazy" decoding="async" src="photo1.webp" alt="አነኔ"><figcaption>ሳቂታዬ 🌸</figcaption></figure>
@@ -302,12 +302,6 @@ footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:26px 0 6p
         <span class="flip-inner">
           <span class="face front"><span class="ico">💖</span><span class="num">four</span><span class="tap">ንኪው 💕</span></span>
           <span class="face back">ለኔ ትልቅ ቦታ ስላለሽ<small>በልቤ ውስጥም፣ በሕይወቴም 💕</small></span>
-        </span>
-      </button>
-      <button class="flip" type="button" aria-label="ምክንያት 5">
-        <span class="flip-inner">
-          <span class="face front"><span class="ico">🤪</span><span class="num">five</span><span class="tap">ንኪው 💕</span></span>
-          <span class="face back">ሳቂታዬና እብድዬ ስለሆንሽ<small>እንደ አንቺ ያለ ሰው የለም 💖</small></span>
         </span>
       </button>
     </div>

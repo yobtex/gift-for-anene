@@ -8,6 +8,7 @@ Vercel redeploys automatically.
 
 ## Files
 - `index.html` — the whole page (HTML, CSS, JavaScript)
+- `eyob-anene.svg` — hero photo shown first after the surprise is revealed
 - `photo1.webp` … `photo7.webp` — gallery photos
 - `fonts/` — Bela Bereka + Nokia Pure Headline (subset webfonts)
 - `music/part-*.bin` — the song, split into pieces the page reassembles
