@@ -313,7 +313,24 @@ body.lightbox-open{overflow:hidden}
 #finalMsg p{font-family:"Bela Bereka","Nokia Pure Headline",serif;font-weight:400;
   font-size:clamp(1.3rem,5.4vw,1.8rem);line-height:1.95;margin-top:12px}
 #finalMsg .always{font-family:"Dancing Script",cursive;color:var(--lav);font-size:1.6rem;margin-top:16px}
-footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:26px 0 6px;line-height:2}
+footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:34px 0 10px;line-height:2}
+.footer-photo{
+  width:min(520px,100%);margin:0 auto 28px;padding:10px;cursor:zoom-in;
+  background:rgba(255,255,255,.86);border:1px solid var(--stroke);border-radius:32px;
+  box-shadow:0 24px 58px rgba(219,39,119,.2);transform:rotate(1deg);
+}
+.footer-photo img{
+  display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 28%;
+  border-radius:24px;background:#fbcfe8;transition:transform .6s cubic-bezier(.2,.8,.25,1);
+}
+.footer-photo:hover img{transform:scale(1.02)}
+.footer-photo:focus-visible{outline:3px solid var(--pink);outline-offset:5px}
+.footer-made{font-family:"Dancing Script",cursive;font-size:1.35rem;color:var(--pink-deep)}
+.final-love{
+  margin-top:22px;font-family:"Nokia Pure Headline",sans-serif;font-weight:700;
+  font-size:clamp(1.7rem,7vw,2.7rem);line-height:1.55;color:var(--pink-deep);
+  text-shadow:0 8px 24px rgba(219,39,119,.2);
+}
 /* music + toast */
 #musicBtn{
   position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-end:20px;z-index:55;
@@ -433,7 +450,12 @@ footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:26px 0 6p
     </div>
   </section>
 
-  <footer>በፍቅር ለአነኔ 💕<br><span style="font-family:'Dancing Script',cursive;font-size:1.35rem;color:var(--pink-deep)">made with love, just for you</span></footer>
+  <footer>
+    <figure class="footer-photo" tabindex="0" role="button" aria-label="Open photo preview" data-caption="እኔና አንቺ 💖"><img width="1200" height="1500" loading="lazy" decoding="async" src="eyob-anene-portrait.svg" alt="Eyob and Anene together"></figure>
+    <div>በፍቅር ለአነኔ 💕</div>
+    <div class="footer-made">made with love, just for you</div>
+    <div class="final-love">ኢዮብ ይወድሻል</div>
+  </footer>
 </main>
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" aria-hidden="true">
@@ -593,7 +615,7 @@ footer{text-align:center;color:var(--ink-soft);font-weight:300;padding:26px 0 6p
   var lightboxCaption = document.getElementById("lightboxCaption");
   var lightboxCount = document.getElementById("lightboxCount");
   var lightboxClose = document.getElementById("lightboxClose");
-  var photoFigures = Array.from(document.querySelectorAll(".hero-photo,.polaroid"));
+  var photoFigures = Array.from(document.querySelectorAll(".hero-photo,.polaroid,.footer-photo"));
   var photos = photoFigures.map(function(figure){
     var img = figure.querySelector("img");
     var caption = figure.getAttribute("data-caption");
